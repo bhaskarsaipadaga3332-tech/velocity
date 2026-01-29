@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="#6366f1" stroke="#4f46e5" stroke-width="4"/>
+  
+  <!-- Two hands/arrows representing skill swap -->
+  <g fill="#ffffff">
+    <!-- Left arrow pointing right -->
+    <path d="M25 40 L40 40 L40 35 L50 45 L40 55 L40 50 L25 50 Z"/>
+    
+    <!-- Right arrow pointing left -->
+    <path d="M75 50 L60 50 L60 55 L50 45 L60 35 L60 40 L75 40 Z"/>
+  </g>
+  
+  <!-- Small dots representing skills/knowledge -->
+  <circle cx="30" cy="45" r="2" fill="#fbbf24"/>
+  <circle cx="70" cy="45" r="2" fill="#fbbf24"/>
+</svg>

@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SkillSwap Design System */
+
+@layer base {
+  :root {
+    /* Core Palette */
+    --background: 210 20% 98%;
+    --foreground: 220 14% 15%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 14% 15%;
+    
+    /* Primary: Deep Indigo */
+    --primary: 242 18% 29%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary: Soft Violet */
+    --secondary: 250 100% 74%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Accent: Electric Cyan */
+    --accent: 173 79% 54%;
+    --accent-foreground: 220 14% 15%;
+    
+    --muted: 210 20% 96%;
+    --muted-foreground: 220 10% 45%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 173 79% 54%;
+    
+    --radius: 0.75rem;
+    
+    /* Extended Palette */
+    --indigo: 242 18% 29%;
+    --cyan: 173 79% 54%;
+    --violet: 250 100% 74%;
+    --charcoal: 220 14% 15%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(242 18% 29%) 0%, hsl(250 100% 74%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(173 79% 54%) 0%, hsl(250 100% 74%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(210 20% 98%) 0%, hsl(220 20% 95%) 100%);
+    --gradient-glow: radial-gradient(circle at 50% 50%, hsl(173 79% 54% / 0.15) 0%, transparent 70%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(220 14% 15% / 0.05);
+    --shadow-md: 0 4px 12px hsl(220 14% 15% / 0.08);
+    --shadow-lg: 0 8px 24px hsl(220 14% 15% / 0.12);
+    --shadow-glow: 0 0 40px hsl(173 79% 54% / 0.25);
+    --shadow-card-hover: 0 12px 32px hsl(220 14% 15% / 0.15);
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 14% 15%;
+    --sidebar-primary: 242 18% 29%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 173 79% 54%;
+    --sidebar-accent-foreground: 220 14% 15%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 173 79% 54%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 20% 98%;
+    
+    --card: 222 47% 11%;
+    --card-foreground: 210 20% 98%;
+    
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 20% 98%;
+    
+    --primary: 173 79% 54%;
+    --primary-foreground: 220 14% 15%;
+    
+    --secondary: 250 100% 74%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 173 79% 54%;
+    --accent-foreground: 220 14% 15%;
+    
+    --muted: 222 47% 15%;
+    --muted-foreground: 215 20% 65%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 222 47% 18%;
+    --input: 222 47% 18%;
+    --ring: 173 79% 54%;
+    
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 173 79% 54%;
+    --sidebar-primary-foreground: 220 14% 15%;
+    --sidebar-accent: 222 47% 15%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 222 47% 18%;
+    --sidebar-ring: 173 79% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+  
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+  
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+  
+  .bg-gradient-glow {
+    background-image: var(--gradient-glow);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+  
+  .animate-float-slow {
+    animation: float 8s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+  
+  .animate-pulse-soft {
+    animation: pulse-soft 4s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
